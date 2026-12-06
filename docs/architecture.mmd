@@ -1,0 +1,17 @@
+classDiagram
+ class NotificationConfig { +sender_name: str }
+ class NotificationService { +notify(channel, recipient, message) }
+ class NotifierFactory { +create(channel) }
+ class Notifier { <<interface>> +send(recipient, message) }
+ class ConsoleNotifier
+ class EmailNotifier
+ class EventHub { +subscribe(observer) +publish(event) }
+ class Observer { <<interface>> +update(event) }
+ NotificationService --> NotificationConfig
+ NotificationService --> NotifierFactory
+ NotifierFactory ..> ConsoleNotifier : creates
+ NotifierFactory ..> EmailNotifier : creates
+ ConsoleNotifier ..|> Notifier
+ EmailNotifier ..|> Notifier
+ NotificationService --> EventHub : publishes result
+ EventHub o--> Observer : notifies
